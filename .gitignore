@@ -1,0 +1,8 @@
+.wrangler/
+node_modules/
+.DS_Store
+.dev.vars
+.env*
+# Source photos: the site uses public/sticker.webp
+/photo.jpg
+/portrait.png

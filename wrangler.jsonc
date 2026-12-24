@@ -1,0 +1,10 @@
+{
+  // Static portfolio, its own Worker: separate from the wedding card on donghee.cv
+  "name": "phan-van-dong-portfolio",
+  "compatibility_date": "2026-11-01",
+  "main": "src/worker.js",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "routes": [{ "pattern": "portfolio.donghee.cv", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

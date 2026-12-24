@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phan Van Dong, full-stack web developer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Phan Van Dong, full-stack web developer in Hue, Vietnam. React, Vue and Laravel.">
+<link rel="canonical" href="https://portfolio.donghee.cv/">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#175cb7">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio.donghee.cv/">
+<meta property="og:title" content="Phan Van Dong, full-stack web developer">
+<meta property="og:description" content="React, Vue and Laravel. Based in Hue, Vietnam. Available from January 2027.">
+<meta property="og:image" content="https://portfolio.donghee.cv/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Phudu:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --cobalt:#175cb7;--navy:#0a1d4d;--lotus:#ffb8d2;--sky:#bfe0ff;--butter:#ffd76a;
+  --paper:#fff;--ink:#0a1d4d;--soft:#46597a;--mist:#dceaff;--strong:#175cb7;--pad:max(5vw,18px)}
+/* Older browsers do not know light-dark() and keep the light colours above */
+@supports (color:light-dark(#000,#fff)){:root{--paper:light-dark(#fff,#071238);--ink:light-dark(#0a1d4d,#eaf2ff);--soft:light-dark(#46597a,#b3c7e6);
+  --mist:light-dark(#dceaff,#1b2c66);--strong:light-dark(#175cb7,#ffb8d2)}}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+/* iPhone Safari paints the strip behind the clock with the body colour */
+body{margin:0;background:var(--cobalt);color:var(--ink);font:400 17px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.word,.brand{font-family:Phudu,"Be Vietnam Pro",sans-serif;font-weight:800;line-height:.92;margin:0}
+h2{font-size:clamp(38px,6.4vw,96px);text-wrap:balance;margin-bottom:.35em}
+h3{font-size:19px;line-height:1.35;margin:0}
+p{margin:0 0 16px;max-width:60ch}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.nb{white-space:nowrap}
+.wrap{max-width:1320px;margin:auto}
+.band{padding:clamp(64px,9vw,136px) var(--pad)}
+/* Each section meets the last one with a row of small arches, like the bridge */
+.band,.end{position:relative;--c:var(--paper);background:var(--c)}
+.lotus{--c:var(--lotus)}.sky{--c:var(--sky)}.butter{--c:var(--butter)}.end{--c:var(--cobalt)}
+.band::before,.end::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:clamp(22px,3vw,44px);background:radial-gradient(50% 100% at 50% 100%,var(--c) 98%,transparent) 50% 100%/calc(100%/12) 100%;pointer-events:none}
+#deck{position:fixed;z-index:5;left:0;right:0;bottom:0;height:54px;background:var(--navy);color:#fff;border-top:5px solid #f4f8ff;box-shadow:0 -1px 0 #8eaadb;display:flex;align-items:center;gap:0 26px;padding:0 var(--pad);transform:translateY(140px);visibility:hidden;transition:transform .5s cubic-bezier(.2,.9,.3,1),visibility .5s}
+#deck.on{transform:none;visibility:visible}
+#deck a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16px;text-decoration:none}
+#deck a:hover{text-decoration:underline}
+#deck .brand{min-width:44px}#deck .brand:hover{color:var(--lotus)}
+#rider{position:absolute;left:0;bottom:100%;margin-bottom:4px;width:76px;height:72px;pointer-events:none}
+.lotus{background:var(--lotus);color:var(--navy)}
+.sky{background:var(--sky);color:var(--navy)}
+.butter{background:var(--butter);color:var(--navy)}
+.lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,80px)}
+
+/* The ride: a tall section whose stage stays put while the page scrolls */
+#ride{height:620vh;background:#050b28;color:#fff}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stage nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;flex-wrap:wrap;gap:0 28px;align-items:center;padding:14px var(--pad)}
+#stage nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+#stage nav a:hover{text-decoration:underline}
+.brand{font-size:26px;margin-right:auto}
+.intro{position:absolute;z-index:2;top:clamp(76px,12vh,128px);left:var(--pad);right:var(--pad)}
+.intro h1{font-size:min(10.4vw,17vh,176px)}
+.intro h1 span{display:block}
+.intro p{font-size:clamp(17px,1.5vw,21px);max-width:44ch;margin:18px 0 0}
+.hint{position:absolute;z-index:2;bottom:22px;left:0;right:0;text-align:center;font-weight:600;max-width:none;margin:0}
+/* Hidden with opacity, not visibility: screen readers can still reach every skill */
+.panel{position:absolute;top:0;left:50%;height:100%;z-index:1;opacity:0}
+.word{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+.say{position:absolute;left:0;right:0;text-align:center;padding:0 12px}
+.say p{margin:0 auto}
+.tools{font-size:clamp(18px,2.7vh,25px);line-height:1.35;font-weight:600;margin-bottom:8px!important;text-wrap:balance}
+/* No ride for reduced motion or very short windows: one still picture, then the list */
+.flat #ride{height:auto}
+.flat #stage{position:relative;height:auto;overflow:visible}
+.flat #scene{height:100svh;min-height:560px}
+.flat .hint{display:none}
+.flat #panels{position:relative;padding:calc(max(100svh,560px) + 48px) var(--pad) 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px}
+.flat .panel{position:static;width:auto!important;height:auto;transform:none!important;opacity:1!important}
+.flat .word,.flat .say{position:static;text-align:left;padding:0}
+.flat .word{font-size:48px!important;margin-bottom:12px}
+
+#drop{display:block;width:100%;height:auto;aspect-ratio:1320/330;margin:20px 0 32px}
+.count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:24px}
+.count p{margin:8px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid currentColor;font:600 16px/1 "Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;color:inherit;background:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+
+#steps{display:block;width:100%;height:auto;margin:clamp(24px,4vw,56px) 0 8px}
+#steps path{fill:none;stroke:#fff;stroke-width:11;stroke-linecap:round;transition:stroke .25s}
+#steps .on{stroke:var(--cobalt)}
+#steps .bad{stroke:#d3265f}
+.outs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin-top:clamp(20px,3vw,44px)}
+.outs figure{margin:0;transition:transform .6s cubic-bezier(.2,1.5,.4,1)}
+.outs svg{width:100%;height:auto;display:block}
+.outs .wait{transform:translateY(46px) rotate(-5deg)}
+figcaption{font-weight:600;margin-top:10px}
+.a{fill:#fff}.b{fill:#bfd6f7}.c{fill:#175cb7}
+
+.pay{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
+.coin{width:min(100%,440px);aspect-ratio:1;margin:auto;perspective:1200px}
+.coin div{position:relative;height:100%;transform-style:preserve-3d}
+.coin b{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;backface-visibility:hidden;background:var(--cobalt);color:var(--butter);box-shadow:inset 0 0 0 14px var(--navy),inset 0 0 0 22px var(--butter);font:800 clamp(150px,23vw,290px)/1 Phudu,sans-serif}
+.coin b+b{transform:rotateY(180deg);background:var(--navy);box-shadow:inset 0 0 0 14px var(--cobalt),inset 0 0 0 22px var(--butter)}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:clamp(3px,.6vw,9px);margin:28px 0 10px}
+.days i{aspect-ratio:1;border-radius:50%;background:var(--navy)}
+
+.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:18px 48px;padding:26px 0}
+.track{grid-column:1/-1;height:16px;border-radius:8px;background:var(--mist);overflow:hidden}
+.track i{display:block;height:100%;background:var(--strong);border-radius:8px;transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.track.wait i{transform:scaleX(0)}
+.job ul{margin:0;padding:0 0 0 20px}
+.job li{margin-bottom:8px;max-width:68ch}
+.job li::marker{color:var(--strong)}
+.job p{margin:0}
+.soft{color:var(--soft)}
+.axis{display:flex;justify-content:space-between;font-size:15px;color:var(--soft)}
+
+.about{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.about img{width:clamp(180px,24vw,310px);height:auto;transform:rotate(-4deg);filter:drop-shadow(0 5px 8px rgba(10,29,77,.28))}
+.about dl{margin-top:28px}
+
+/* Contact: the name slides in and stops, whole, at the end of the page */
+.end{background:var(--cobalt);color:#fff;padding:clamp(64px,8vw,120px) 0 54px}
+.end .talk{max-width:calc(1320px + 2*var(--pad));padding:0 var(--pad)}
+.mail{font-size:clamp(18px,2.5vw,32px);font-weight:600;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:0}
+.acts>*{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid #fff;font:600 16px/1 "Be Vietnam Pro",system-ui,sans-serif;text-decoration:none;color:#fff;background:none;cursor:pointer}
+.end :focus-visible{outline-color:#fff}
+#copy{background:var(--lotus);border-color:var(--lotus);color:var(--navy)}
+.acts a:hover,#copy:hover{background:#fff;border-color:#fff;color:var(--navy)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;margin:0}
+dt{font-weight:600}dd{margin:0}
+.who{overflow:clip;margin-top:clamp(40px,6vw,88px);padding-bottom:84px}
+.name{margin:0;max-width:none;text-align:center;white-space:nowrap;font:800 13.6vw/.8 Phudu,sans-serif;color:var(--lotus);will-change:transform}
+
+@media(max-width:760px){
+  .band::before,.end::before{background-size:calc(100%/6) 100%}
+  #deck{justify-content:space-between}#rider{width:53px;height:50px}#deck .brand{margin:0}
+  .lead,.pay,.job,.about{grid-template-columns:minmax(0,1fr)}
+  .outs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .coin{width:min(78%,320px)}
+  #drop{aspect-ratio:1/1}
+  .count{grid-template-columns:minmax(0,1fr)}
+  .intro h1{font-size:min(14.6vw,12vh);text-wrap:balance}.intro h1 span{display:inline}
+}
+@media(max-width:480px) and (max-height:700px){.intro h1{font-size:11.4vw}.intro p{font-size:16px;margin-top:12px}}
+@media(max-width:480px){#stage nav{gap:0 20px}#stage .brand{flex-basis:100%}#deck{gap:0 6px}#deck a{font-size:15px}.intro{top:120px}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:10px}}
+@media(max-width:340px){#stage nav{gap:0 12px}#stage nav a:not(.brand){font-size:15px}}
+@media(max-width:480px) and (max-height:620px){#stage nav{padding-top:6px;padding-bottom:0}#stage .brand{min-height:34px}.intro{top:92px}.say p{font-size:15px;line-height:1.45}.say .tools{font-size:17px;line-height:1.3}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header id="ride">
+  <div id="stage">
+    <canvas id="scene" role="img" aria-label="Illustration: a cyclist in a white ao dai and conical hat crosses the six-span Truong Tien Bridge in Hue, from dawn to night"></canvas>
+    <nav aria-label="Main">
+      <a class="brand" href="#ride">Phan Van Dong</a>
+      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="intro">
+      <h1><span>I build both banks </span><span>and the bridge</span></h1>
+      <p>Full-stack web developer in Hue, Vietnam. 5+ years of React, Vue and Laravel for clients in Vietnam, France and New Zealand. Available from January 2027.</p>
+    </div>
+    <p class="hint">Scroll to ride across</p>
+    <div id="panels"></div>
+  </div>
+</header>
+
+<main>
+<section class="band lotus" id="work">
+  <div class="wrap">
+    <h2>A progress report that stopped crashing</h2>
+    <div class="lead">
+      <p>On a French marketing and <span class="nb">e-learning</span> platform, opening one learner's report loaded the answers and time tracking of every learner on the course. Large courses ran out of memory.</p>
+      <p>I made the report load only the learner being viewed, and read completion figures in one batch instead of lesson by lesson. It stopped running out of memory.</p>
+    </div>
+    <canvas id="drop" role="img" aria-label="A grid of dots stands for database queries. Most fall away and a few remain."></canvas>
+    <div class="count">
+      <div><p>Each dot stands for a database query. This is a drawing, not a measurement.</p><p>Laravel, MySQL, Pest</p></div>
+      <div><p><button class="btn" id="again" type="button">Drop them again</button></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band sky" id="onboarding">
+  <div class="wrap">
+    <h2>From a questionnaire to a ready account</h2>
+    <div class="lead">
+      <p>New customers of the same platform answer a few questions, and the AI onboarding sets up their account. I built most of the backend, now in production.</p>
+      <p>The setup runs as background jobs. If one fails, the setup is retried automatically. Claude writes the text of the funnel pages.</p>
+    </div>
+    <svg id="steps" viewBox="0 0 1320 120" role="img" aria-label="A row of arches lights up in turn. One fails, the row starts again and all of them pass."></svg>
+    <div class="outs">
+      <figure><svg viewBox="0 0 220 120" aria-hidden="true"><rect class="a" width="220" height="120" rx="12"/><rect class="c" x="20" y="18" width="80" height="84" rx="6"/><rect class="b" x="116" y="22" width="84" height="12" rx="6"/><rect class="b" x="116" y="44" width="62" height="12" rx="6"/><rect class="c" x="116" y="78" width="58" height="22" rx="11"/></svg><figcaption>Funnel pages</figcaption></figure>
+      <figure><svg viewBox="0 0 220 120" aria-hidden="true"><rect class="a" width="220" height="120" rx="12"/><rect class="b" x="20" y="18" width="112" height="84" rx="6"/><path class="c" d="M64 42l32 18-32 18z"/><rect class="c" x="146" y="22" width="54" height="12" rx="6"/><rect class="b" x="146" y="46" width="54" height="12" rx="6"/><rect class="b" x="146" y="70" width="54" height="12" rx="6"/></svg><figcaption>Course area</figcaption></figure>
+      <figure><svg viewBox="0 0 220 120" aria-hidden="true"><rect class="a" width="220" height="120" rx="12"/><rect class="b" x="20" y="18" width="52" height="24" rx="5"/><rect class="b" x="20" y="48" width="52" height="24" rx="5"/><rect class="b" x="20" y="78" width="52" height="24" rx="5"/><rect class="b" x="84" y="18" width="52" height="24" rx="5"/><rect class="b" x="84" y="48" width="52" height="24" rx="5"/><rect class="c" x="148" y="18" width="52" height="24" rx="5"/></svg><figcaption>CRM pipeline</figcaption></figure>
+      <figure><svg viewBox="0 0 220 120" aria-hidden="true"><rect class="a" width="220" height="120" rx="12"/><rect class="c" x="20" y="16" width="180" height="16" rx="5"/><g class="b"><rect x="20" y="40" width="39" height="28" rx="4"/><rect x="67" y="40" width="39" height="28" rx="4"/><rect x="161" y="40" width="39" height="28" rx="4"/><rect x="20" y="76" width="39" height="28" rx="4"/><rect x="114" y="76" width="39" height="28" rx="4"/><rect x="161" y="76" width="39" height="28" rx="4"/></g><rect class="c" x="114" y="40" width="39" height="28" rx="4"/><rect class="b" x="67" y="76" width="39" height="28" rx="4"/></svg><figcaption>Calendar</figcaption></figure>
+      </div>
+  </div>
+</section>
+
+<section class="band butter" id="billing">
+  <div class="wrap pay">
+    <div>
+      <h2>Billing in dollars for a US launch</h2>
+      <p>For its US launch, the platform had to bill in dollars as well as euros. I co-built that on Stripe: one currency per organization, a backfill for existing data, and a tool that moves US products to dollars.</p>
+      <div class="days" aria-hidden="true"></div>
+      <p>I also built a 14-day trial for new customers.</p>
+      <p>Laravel, Stripe</p>
+    </div>
+    <div class="coin" role="img" aria-label="A coin with a euro sign on one side and a dollar sign on the other"><div id="coin"><b>€</b><b>$</b></div></div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="axis"><span>April 2020</span><span>December 2026</span></div>
+    <div id="jobs"></div>
+  </div>
+</section>
+
+<section class="band lotus" id="about">
+  <div class="wrap about">
+    <img src="sticker.webp" width="497" height="557" loading="lazy" alt="Portrait of Phan Van Dong">
+    <div>
+      <h2>Hi, I'm Dong</h2>
+      <p>I studied electronics and telecommunications, then moved to web development in 2020. Since then I have worked on both sides: the screens people use and the APIs behind them.</p>
+      <p>I live in Hue, home of the Truong Tien Bridge drawn at the top of this page.</p>
+    <dl>
+        <dt>Languages</dt><dd>Vietnamese (native), English (professional working proficiency)</dd>
+        <dt>Degree</dt><dd>Engineer's degree in Electronics and Telecommunications, Danang University of Technology, 2013 to 2018</dd>
+        <dt>Training</dt><dd>PHP career course, CodeGym, 2020</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="end" id="contact">
+  <div class="wrap talk">
+    <div>
+      <h2>Have something to build? Write to me</h2>
+      <p>I am available from January 2027.</p>
+      <!--email_off--><p class="mail" id="mail">dongdt22k13@gmail.com</p><!--/email_off-->
+      <div class="acts">
+        <button id="copy" type="button">Copy email</button>
+        <a href="https://www.linkedin.com/in/dong-phan-2a2434274/">LinkedIn</a>
+        <a href="https://github.com/dongphan5295">GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="who">
+    <p class="name" id="name" aria-hidden="true">Phan Van Dong</p>
+  </div>
+</footer>
+
+<nav id="deck" aria-label="Quick menu">
+  <canvas id="rider" aria-hidden="true"></canvas>
+  <a class="brand" href="#ride" aria-label="Phan Van Dong, back to top"><svg viewBox="128 108 972 1026" width="34" height="36" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M 226 129.461 L 226 150 233.980 150 C 259.052 150, 293.880 154.255, 308.504 159.104 C 339.145 169.264, 350.551 187.273, 351.731 227.354 L 352.286 246.208 359.393 245.574 C 378.175 243.897, 403.454 243.027, 433.750 243.014 L 467 243 467.125 201.500 C 467.194 178.675, 467.306 159.438, 467.375 158.750 C 467.605 156.446, 613.702 154.980, 641 157.008 C 838.595 171.687, 970 326.476, 970 544.555 C 970 727.820, 884.797 851.493, 732 890.014 L 717.500 893.669 717.234 920.835 C 717.086 935.977, 717.357 948, 717.846 948 C 719.523 948, 742.567 943.136, 755.143 940.127 C 923.734 899.795, 1046.818 784.597, 1084.896 631.500 C 1095.163 590.219, 1098.467 562.763, 1098.433 519 C 1098.265 300.043, 964.499 149.452, 741.402 117.062 C 687.962 109.304, 702.458 109.693, 451.750 109.287 L 226 108.922 226 129.461 M 388.500 291.689 C 254.400 300.493, 168.373 352.096, 138.749 441.500 C 106.951 537.466, 147.622 643.897, 238.500 702.534 C 254.107 712.604, 295.921 733, 300.959 733 C 301.665 733, 302 718.017, 302 686.410 L 302 639.821 297.047 634.263 C 239.820 570.056, 242.549 448.884, 302.617 386.981 C 338.717 349.778, 389.895 335.636, 473 339.899 C 527.579 342.699, 545.454 351.745, 549.958 378.847 C 550.753 383.635, 550.979 474.949, 550.763 704.500 L 550.463 1023.500 547.817 1034.101 C 536.943 1077.678, 510.079 1091.487, 428.250 1095.563 L 415 1096.223 415 1114.612 L 415 1133 604.250 1133.001 L 793.500 1133.002 793.208 1114.634 L 792.917 1096.266 780.208 1095.591 C 700.888 1091.377, 677.221 1078.262, 669.464 1034.222 C 667.604 1023.660, 667.168 400.969, 669.013 389.421 C 675.929 346.128, 705.221 331.085, 782.750 331.010 L 793 331 793 311 L 793 291 593.250 291.180 C 483.387 291.279, 391.250 291.508, 388.500 291.689 M 411.500 390.149 C 393.701 392.427, 375.502 398.525, 361.160 407.015 L 352.044 412.412 351.721 629.956 C 351.467 801.610, 351.132 848.555, 350.130 852.500 C 338.580 897.995, 318.791 908.812, 238 913.791 L 226.500 914.500 226.500 934 L 226.500 953.500 363.500 953.500 L 500.500 953.500 500.764 923.394 L 501.029 893.289 494.478 890.064 C 482.708 884.269, 474.070 873.254, 470.511 859.500 C 467.273 846.986, 467.032 829.769, 467.016 609.750 L 467 389 442.750 389.126 C 429.413 389.196, 415.350 389.656, 411.500 390.149"/></svg></a>
+  <a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
+
+<script src="ride.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+/* Runs fn once, when el is well inside the window */
+const onSee = (el, fn) => { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); fn(); } }, { threshold: .45 }); io.observe(el); };
+
+/* Dots stand for queries: most fall away. The counts are illustrative. */
+const cv = $('#drop'), cx = cv.getContext('2d'), N = 624, KEEP = 8;
+let start = 0, busy = false;
+function dots(t) {                                   // t in seconds; Infinity draws the end state
+  const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(2, devicePixelRatio || 1);
+  if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+  cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, w, h);
+  const cols = w > 700 ? 52 : 26, rows = N / cols, gap = Math.min(w / cols, h / rows), x0 = (w - gap * cols) / 2;
+  const across = w > 700 ? 8 : 4, big = Math.min(w / across, h / Math.ceil(KEEP / across));
+  for (let i = 0; i < N; i++) {
+    const c = i % cols, r = Math.floor(i / cols), x = x0 + (c + .5) * gap, y = (r + .5) * gap;
+    const k = i % 78 === 39 ? (i - 39) / 78 : -1;    // the survivors, spread over the grid
+    if (k >= 0) {
+      const e = 1 - (1 - clamp((t - 1.9) / 1.1)) ** 3;
+      const tx = (w - big * across) / 2 + (k % across + .5) * big, ty = h / 2 + (Math.floor(k / across) + .5 - Math.ceil(KEEP / across) / 2) * big;
+      cx.fillStyle = '#175cb7'; cx.beginPath();
+      cx.arc(x + (tx - x) * e, y + (ty - y) * e, gap * .38 + (big * .42 - gap * .38) * e, 0, 7); cx.fill();
+      continue;
+    }
+    const seed = Math.sin(i * 12.9898) * 43758.5453, rnd = seed - Math.floor(seed);
+    const f = Math.max(0, t - .5 - rnd * 1.1 - (rows - r) / rows * .35), fy = y + 1500 * f * f;
+    if (fy > h + 20) continue;
+    cx.globalAlpha = clamp((h - fy) / 90 + (f <= 0 ? 1 : 0)); cx.fillStyle = '#0a1d4d'; cx.beginPath(); cx.arc(x + (rnd - .5) * 160 * f, fy, gap * .38, 0, 7); cx.fill(); cx.globalAlpha = 1;
+  }
+}
+function play() {
+  if (still) return dots(Infinity);
+  start = performance.now(); if (busy) return; busy = true;
+  const step = now => { const t = (now - start) / 1000; dots(t); if (t < 3.2) requestAnimationFrame(step); else { busy = false; dots(Infinity); } };
+  requestAnimationFrame(step);
+}
+dots(Infinity);
+new ResizeObserver(() => { if (!busy) dots(Infinity); }).observe(cv);
+onSee(cv, play);
+$('#again').addEventListener('click', play);
+if (still) $('#again').hidden = true;
+
+/* Setup jobs as arches; one fails once and the whole setup runs again */
+$('#steps').innerHTML = Array.from({ length: 8 }, (_, i) => `<path class="on" d="M${i * 165 + 12} 108Q${i * 165 + 82} -84 ${i * 165 + 153} 108Z"/>`).join('');
+$('#onboarding .outs').id = 'outs';
+if (!still) onSee($('#steps'), async () => {
+  const arcs = [...$('#steps').children], figs = [...$('#outs').children], wait = ms => new Promise(r => setTimeout(r, ms));
+  arcs.forEach(a => a.classList.remove('on')); figs.forEach(f => f.classList.add('wait'));
+  await wait(300);
+  for (let i = 0; i < 4; i++) { arcs[i].classList.add('on'); await wait(130); }
+  arcs[4].classList.add('bad'); await wait(800);
+  arcs.forEach(a => a.classList.remove('on', 'bad')); await wait(400);
+  for (const a of arcs) { a.classList.add('on'); await wait(130); }
+  for (const f of figs) { f.classList.remove('wait'); await wait(120); }
+});
+$('.days').innerHTML = '<i></i>'.repeat(14);
+
+/* from and to are months counted from April 2020; 81 = end of December 2026 */
+const jobs = [
+  { who: 'JHO Tech', role: 'Full-stack developer', when: 'March 2025 to December 2026', from: 59, to: 81, did: [
+    'Built React and TypeScript screens and Laravel features for a French marketing and <span class="nb">e-learning</span> SaaS: sales funnels, webinars, online courses and email marketing.',
+    'Released features and fixes to production, covered by automated tests.',
+    'Delivered API features for an event and photo-album app: events, invitations, shared albums, Stripe invoices and push notifications (April to September 2025).'] },
+  { who: 'Platinum Technology', role: 'Full-stack developer', when: 'August 2024 to February 2025', from: 52, to: 59, did: [
+    'Developed the React frontend of a client web app and its Laravel and Node.js REST APIs.',
+    'Set up the Linux servers and handled deployment.'] },
+  { who: 'Career break', role: 'Personal time off', when: 'March to July 2024', from: 47, to: 52, did: [] },
+  { who: 'Viet Information Technology Project', role: 'Full-stack developer, trainee in 2020', when: 'April 2020 to February 2024', from: 0, to: 47, did: [
+    '15+ client projects, often two or three in parallel. Reviewed and merged 1,500+ merge requests across six of them.',
+    '<b>Enpick:</b> responsive web apps with Tailwind CSS, Inertia.js and React. Discussed requirements with clients and assigned tasks.',
+    '<b>Virtual Internships:</b> CMS and React/Next.js web apps.',
+    '<b>Fripon:</b> React interfaces and a CMS with Ant Design.',
+    '<b>GMO:</b> Vue.js interfaces with component unit tests in Mocha.',
+    '<b>NZ Cashflow Services:</b> responsive pages in HTML, CSS and JavaScript.'] }
+];
+$('#jobs').innerHTML = jobs.map(j => `<article class="job">
+  <div class="track" aria-hidden="true"><i style="margin-left:${j.from / 81 * 100}%;width:${(j.to - j.from) / 81 * 100}%"></i></div>
+  <div><h3>${j.who}</h3><p>${j.role}</p><p class="soft">${j.when}</p></div>
+  ${j.did.length ? `<ul>${j.did.map(d => `<li>${d}</li>`).join('')}</ul>` : ''}</article>`).join('');
+
+
+$('#copy').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText($('#mail').textContent); b.textContent = 'Email copied'; }
+  catch { getSelection().selectAllChildren($('#mail')); b.textContent = 'Press Ctrl or Cmd + C'; }
+  setTimeout(() => b.textContent = 'Copy email', 2500);
+});
+
+if (!still) document.querySelectorAll('.track').forEach(t => { t.classList.add('wait'); onSee(t, () => t.classList.remove('wait')); });
+/* The coin turns and the name slides in with the scroll position */
+if (!still) {
+  /* Same glide as the bridge camera: ease toward the scroll position, stop when there */
+  const at = el => { const r = el.getBoundingClientRect(); return clamp((innerHeight - r.top) / (innerHeight + r.height)); };
+  const parts = [[$('.coin'), v => $('#coin').style.transform = `rotateY(${(v - .5) * 720}deg)`], [$('.who'), v => $('#name').style.transform = `translateX(${(1 - v) * -60}%)`, el => clamp(1 - (document.documentElement.scrollHeight - innerHeight - scrollY) / el.offsetHeight)]].map(([el, set, to = at]) => ({ el, set, to, v: to(el) }));
+  let id = 0, last = 0;
+  const glide = now => {
+    const dt = Math.min(.05, (now - last) / 1000); last = now; id = 0;
+    let more = false;
+    for (const p of parts) { const to = p.to(p.el); p.v += (to - p.v) * (1 - Math.exp(-dt * 7)); p.set(p.v); if (Math.abs(to - p.v) > .0004) more = true; }
+    if (more) id = requestAnimationFrame(glide);
+  };
+  const go = () => { if (!id) id = requestAnimationFrame(glide); };
+  addEventListener('scroll', go, { passive: true }); go();
+}
+}
+</script>
+</body>
+</html>
