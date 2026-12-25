@@ -8,16 +8,16 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = t => t * t * (3 - 2 * t);
 
-/* Skills, one per span, from the frontend bank to production */
+/* Skills, one per span, from frontend to release */
 const spans = [
-  ['Interface', 'HTML, CSS, JavaScript, TypeScript, React, Next.js, Vue.js, Tailwind CSS', 'Portal, CRM, scheduling and onboarding screens for a French SaaS. Vue.js interfaces for GMO.'],
-  ['CMS', 'WordPress themes and plugins, custom CMS development', 'Custom CMS work for Virtual Internships and Fripon, plus WordPress customization on client projects.'],
-  ['APIs', 'REST APIs, webhooks, OAuth 2.0, Stripe, Google APIs, Postmark, Claude API', 'Stripe billing and invoices, Google Places autocomplete, and funnel page text written by Claude.'],
-  ['Backend', 'PHP, Laravel, Node.js', '5+ years of Laravel, from outsourcing projects to a multi-tenant SaaS in production.'],
-  ['Data', 'MySQL, Redis, Firebase', 'Query tuning, batching and indexes. Fixed a report that crashed on large courses.'],
-  ['Delivery', 'Pest, PHPUnit, Mocha, code review, GitLab CI, Docker, Linux servers', 'Features shipped with automated tests. 1,500+ merge requests reviewed and merged across six projects.']
+  ['Frontend', 'HTML, CSS, JavaScript, TypeScript, React, Next.js, Vue.js, Tailwind CSS', 'Member portal, CRM and booking screens for a French online platform, and Vue.js screens for GMO.'],
+  ['CMS', 'WordPress themes and plugins, custom CMS development', 'Content management for Virtual Internships and Fripon, and WordPress customization for other clients.'],
+  ['APIs', 'REST APIs, webhooks, OAuth 2.0, Stripe, Google APIs, Postmark, Claude API', 'Online payments and invoices with Stripe, address search with Google, and page text written by Claude.'],
+  ['Backend', 'PHP, Laravel, Node.js', '5+ years of Laravel, from client projects to a live platform that serves many companies.'],
+  ['Database', 'MySQL, Redis, Firebase', 'Faster queries, better indexes, and a fix for a report that crashed on large courses.'],
+  ['Test & ship', 'Pest, PHPUnit, Mocha, code review, GitLab CI, Docker, Linux servers', 'I cover features with automated tests. I have reviewed and merged 1,500+ merge requests across six projects.']
 ];
-document.getElementById('panels').innerHTML = spans.map(([n, t, w]) => `<section class="panel"><h2 class="word">${n}</h2><div class="say"><p class="tools">${t}</p><p>${w}</p></div></section>`).join('');
+document.getElementById('panels').innerHTML = spans.map(([n, t, w]) => `<section class="panel"><h2 class="word">${n.replace('&', '&amp;')}</h2><div class="say"><p class="tools">${t}</p><p>${w}</p></div></section>`).join('');
 const panels = [...document.querySelectorAll('.panel')], intro = document.querySelector('.intro'), hint = document.querySelector('.hint');
 
 /* Sky top, horizon, far hills, near hills, water: dawn, morning, noon, sunset, Hue violet, dusk, night */
