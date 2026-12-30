@@ -102,7 +102,7 @@ a{color:inherit;text-underline-offset:4px}
 figcaption{font-weight:600;margin-top:10px}
 .a{fill:#fff}.b{fill:#bfd6f7}.c{fill:#175cb7}
 
-.own{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(28px,5vw,80px)}
+.own{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(56px,6vw,88px) clamp(28px,5vw,80px)}
 .own img{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:22px}
 .own h3{font:800 clamp(24px,2.4vw,34px)/1.05 Phudu,sans-serif;margin-bottom:12px}
 .own .btn{white-space:normal;line-height:1.25;border-color:var(--lotus);color:var(--lotus)}
@@ -210,6 +210,20 @@ dt{font-weight:600}dd{margin:0}
   <div class="wrap">
     <h2>Side projects</h2>
     <div class="own">
+      <article>
+        <img src="shotwish.webp" width="1200" height="750" loading="lazy" alt="The Shotwish website on a computer and on a phone, with wedding photos that visitors can mark with a heart">
+        <h3>Photo picking for wedding studios</h3>
+        <p>With Shotwish, a studio pastes a Google Drive link and sends the album to the couple. They tap a heart on the photos they like, on their phone, and the studio gets the list of file names. Each studio has its own account and web address.</p>
+        <p>JavaScript, Cloudflare Workers, D1, Durable Objects</p>
+        <p><a class="btn" href="https://shotwish.pages.dev/">Visit Shotwish (in Vietnamese)</a></p>
+      </article>
+      <article>
+        <img src="nhattan.webp" width="1200" height="750" loading="lazy" alt="The Nhat Tan Photography website on a computer and on a phone, with a curved strip of wedding photos">
+        <h3>Website for a wedding photographer</h3>
+        <p>Nhat Tan Photography shows its albums, prices and answers to common questions, and couples can ask for a quote. The photographer adds albums and changes the text on an admin page. Photos are made smaller in the browser before upload, so pages stay light.</p>
+        <p>JavaScript, WebAssembly, Cloudflare Workers, D1, R2</p>
+        <p><a class="btn" href="https://nhattanphotography.pages.dev/">Visit the website (in Vietnamese)</a></p>
+      </article>
       <article>
         <img src="wedding.webp" width="1200" height="750" loading="lazy" alt="Three phone screens of the wedding invitation: a calendar, the ceremony card and the couple's story">
         <h3>Online wedding invitation</h3>
